@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Visitors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+
+        <!-- Header Section -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="text-primary mb-0">🚪 Manage Visitors</h3>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary btn-sm">⬅ Back</a>
+        </div>
+
+        <!-- Filter and Search -->
+        <form method="get" class="row g-3 align-items-end mb-4">
+            <!-- Filter Dropdown -->
+            <div class="col-md-4">
+                <label for="roleSelect" class="form-label fw-semibold text-secondary">Filter by Role</label>
+                <select name="role" id="roleSelect" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="" {% if not selected_role %}selected{% endif %}>All Visitors</option>
+                    <option value="guard" {% if selected_role == 'guard' %}selected{% endif %}>Guard</option>
+                    <option value="resident" {% if selected_role == 'resident' %}selected{% endif %}>Resident</option>
+                </select>
+            </div>
+
+            <div class="col-md-8">
+    <label for="searchInput" class="form-label fw-semibold text-secondary">Search Visitor</label>
+    <div class="d-flex align-items-center gap-2">  <!-- 👈 Adds equal spacing -->
+        <input type="text" name="q" id="searchInput"
+               class="form-control form-control-sm"
+               placeholder="Enter name or flat number"
+               value="{{ request.GET.q }}">
+        <button class="btn btn-primary btn-sm" type="submit">Search</button>
+        <a href="{% url 'manage_visitors' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+    </div>
+</div>
+        </form>
+
+        <!-- Summary Info -->
+        <h6 class="text-muted mb-3">
+            Showing:
+            {% if selected_role == 'guard' %}
+                <span class="text-primary">Guard Added Visitors</span>
+            {% elif selected_role == 'resident' %}
+                <span class="text-success">Resident Added Visitors</span>
+            {% else %}
+                <span class="text-primary">All Visitors</span>
+            {% endif %}
+            (Total: <strong>{{ visitors.count }}</strong>)
+        </h6>
+
+        <!-- Visitors Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>No.</th>
+                        <th>Visitor Name</th>
+                        <th>Flat Number</th>
+                        <th>Visit Date</th>
+                        <th>Purpose</th>
+                        <th>Added By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visitor in visitors %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ visitor.name }}</td>
+                        <td>{{ visitor.flat_number.flat_number }}</td>
+                        <td>{{ visitor.entry_time|date:"Y-m-d H:i" }}</td>
+                        <td>{{ visitor.purpose }}</td>
+                        <td>
+                            {% if visitor.added_by %}
+                                {{ visitor.added_by.username }} ({{ visitor.added_by.role }})
+                            {% else %}
+                                <span class="text-muted">Not Assigned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-muted py-4">No visitors found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Maintenance Payment</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+            <h2 class="mb-4 text-center text-primary">✏️ Edit Maintenance Payment</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                <!-- Read-only Resident Name -->
+                <div class="mb-3">
+                    <label class="form-label">Resident Name</label>
+                    <input type="text" class="form-control" value="{{ request.user.username }}" readonly>
+                </div>
+
+                <!-- Render the rest of the form -->
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'my_payments' %}" class="btn btn-secondary">⬅ Back</a>
+                    <button type="submit" class="btn btn-success">💾 Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Maintenance rates for auto-fill
+        const maintenanceRates = {'1BHK': 1000, '2BHK': 2000, '3BHK': 3000};
+
+        const flatSelect = document.getElementById('id_flat_type');
+        const amountInput = document.getElementById('id_amount');
+
+        if (amountInput) amountInput.readOnly = true;
+
+        function updateAmount() {
+            const flatType = flatSelect.value;
+            amountInput.value = maintenanceRates[flatType] || 0;
+        }
+
+        if (flatSelect) {
+            flatSelect.addEventListener('change', updateAmount);
+            if (flatSelect.value) updateAmount();
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

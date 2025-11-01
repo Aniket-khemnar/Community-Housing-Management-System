@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Visitor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center text-primary">🚪 Add Visitor</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <!-- Visitor Name -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Visitor Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter visitor name" required>
+                </div>
+
+                <!-- Flat Number (auto-filled with current user’s flat) -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Flat Number</label>
+                    <input type="text" class="form-control" 
+                           value="{{ request.user.flat_number }}" readonly>
+                    <!-- hidden field to actually submit the flat id -->
+                    <input type="hidden" name="flat_number" value="{{ request.user.id }}">
+                </div>
+
+                <!-- Purpose -->
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Purpose</label>
+                    <input type="text" name="purpose" class="form-control" placeholder="Purpose of visit" required>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a href="{% url 'my_visitors' %}" class="btn btn-secondary">⬅ Back</a>
+                <button type="submit" class="btn btn-success">💾 Save Visitor</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Society Notices</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center text-primary mb-4">📢 Society Notices</h2>
+
+        {% if notices %}
+            <div class="row g-3">
+                {% for notice in notices %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card notice-card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0 text-dark">{{ notice.title }}</h5>
+                                    {% if "meeting" in notice.title|lower %}
+                                        <span class="badge bg-primary badge-custom">Meeting</span>
+                                    {% elif "maintenance" in notice.title|lower %}
+                                        <span class="badge bg-warning text-dark badge-custom">Maintenance</span>
+                                    {% elif "event" in notice.title|lower %}
+                                        <span class="badge bg-success badge-custom">Event</span>
+                                    {% elif "emergency" in notice.title|lower %}
+                                        <span class="badge bg-danger badge-custom">Emergency</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary badge-custom">General</span>
+                                    {% endif %}
+                                </div>
+                                <p class="card-text text-muted small">{{ notice.description }}</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 text-end">
+                                <small class="text-secondary">📅 Posted on: {{ notice.created_at|date:"M d, Y" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-muted mt-4">No notices available at the moment.</p>
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <a href="{% url 'user_dashboard' %}"class="btn btn-secondary btn-sm">⬅ Back</a>
+        </div>
+    </div>
+</body>
+</html>
